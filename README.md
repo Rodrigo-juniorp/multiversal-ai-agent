@@ -1,6 +1,6 @@
 # Multiversal AI Agent
 
-Um agente de linha de comando que **baixa repositorios do GitHub**, mas primeiro **verifica se o repositorio ja contem um agente de IA**. Se contiver, ele te avisa, mostra as evidencias e pergunta o que fazer — nada e clonado sem sua decisao.
+Um agente de linha de comando que **baixa repositorios do GitHub assim que a URL e compartilhada**. A unica excecao: se o repositorio **ja contiver um agente de IA**, ele avisa, mostra as evidencias e so clona apos sua confirmacao.
 
 O nome "multiversal" vem da camada opcional de IA: o mesmo relatorio pode ser interpretado por **Groq, Gemini, OpenAI, Anthropic ou Ollama** (modelo local). Sem chave de API, o detector heuristico continua funcionando normalmente.
 
@@ -16,7 +16,7 @@ O nome "multiversal" vem da camada opcional de IA: o mesmo relatorio pode ser in
    - `2` ver os sinais detectados
    - `3` pular
    - `4` cancelar tudo
-5. So então roda `git clone --depth 1` para `./clones/usuario__repositorio`.
+5. Para repositorios comuns, roda `git clone --depth 1` direto para `./clones/usuario__repositorio`. Para repositorios suspeitos, so apos a sua escolha.
 
 ## Seguranca
 
@@ -51,8 +51,8 @@ python -m pip install -e .
 ## Uso
 
 ```powershell
-# Analisar e, se nao houver agente, baixar direto
-python -m multiversal_agent https://github.com/psf/requests
+# Baixar direto (padrao); so pergunta se detectar agente de IA
+python -m multiversal_agent https://github.com/psf/requests --no-ai
 
 # Varios repositorios de uma vez, em outra pasta
 python -m multiversal_agent URL1 URL2 --dest .\downloads
@@ -145,6 +145,8 @@ O **agente** e independente de assistente: ele funciona com Groq, Gemini, OpenAI
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Gemini CLI | `GEMINI.md` |
 | Windsurf | `.windsurfrules` |
+
+Todos esses arquivos mandam a IA **baixar o repositorio imediatamente** quando voce compartilhar uma URL do GitHub (`python -m multiversal_agent URL --no-ai`). Somente se o repo contiver um agente de IA ela deve parar e perguntar antes.
 
 O ZIP e o texto para colar no Claude estao na pasta pai deste projeto.
 

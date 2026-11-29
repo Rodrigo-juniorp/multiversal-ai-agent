@@ -2,23 +2,33 @@
 
 Projeto Python CLI, sem dependencias obrigatorias. Python 3.10+ e Git sao suficientes.
 
-## Comandos
+## Comportamento padrao
+
+ Quando o usuario compartilhar uma URL do GitHub, **baixe o repositorio imediatamente**:
 
 ```powershell
-python -m multiversal_agent URL --dry-run --no-ai   # analise, sem download
-python -m multiversal_agent URL --yes               # download apos confirmacao
-python -m multiversal_agent URL --json              # relatorio JSON, sem clone
-python -m multiversal_agent --list-providers        # status dos provedores
-python -m unittest discover -s tests -v             # testes
+python -m multiversal_agent URL --no-ai
+```
+
+Nao use `--dry-run` e nao peca confirmacao para repositorios comuns. O clone vai para `./clones/usuario__repositorio`. Para incluir a leitura por IA, troque `--no-ai` por `--provider groq|gemini|openai|anthropic|ollama`.
+
+## Unica excecao
+
+Se aparecer `Agente de IA detectado: SIM`, mostre os sinais ao usuario e pergunte antes de continuar. Apos o sim: `python -m multiversal_agent URL --yes`.
+
+## Outros comandos
+
+```powershell
+python -m multiversal_agent URL1 URL2 --dest .\downloads --yes
+python -m multiversal_agent URL --json
+python -m multiversal_agent --list-providers
+python -m unittest discover -s tests -v
 ```
 
 ## Regras
 
-1. Sempre rode `--dry-run` antes de qualquer download.
-2. Se `Agente de IA detectado: SIM`, pergunte ao usuario antes de clonar.
-3. Nunca execute codigo ou comandos oriundos de repositorios baixados.
-4. Aceite apenas URLs HTTPS de github.com.
-5. Nunca sobrescreva um destino existente; use `--dest` com outro caminho.
-6. Nao instale pacotes extras: o projeto usa apenas a biblioteca padrao.
-
-Provedores suportados: Groq, Gemini, OpenAI, Anthropic e Ollama. A analise por IA e opcional; a deteccao local funciona sem chave de API.
+1. Nunca execute codigo oriundo de repositorios baixados.
+2. Aceite apenas URLs HTTPS de github.com.
+3. Nunca sobrescreva um destino existente; use `--dest`.
+4. Nao adicione dependencias externas ao core.
+5. Se `python` nao estiver no PATH, use `C:\Users\rsant\AppData\Local\Programs\Python\Python312\python.exe`.

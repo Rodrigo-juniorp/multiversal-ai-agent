@@ -1,19 +1,25 @@
 # Instrucoes para o GitHub Copilot
 
-Este e um projeto Python CLI. Sem dependencias obrigatorias: biblioteca padrao do Python 3.10+ e Git.
+Projeto Python CLI, sem dependencias obrigatorias (Python 3.10+ e Git).
 
-## Como testar
+## Comportamento padrao
+
+Ao receber uma URL do GitHub do usuario, baixe o repositorio na hora:
 
 ```powershell
-python -m unittest discover -s tests -v
-python -m multiversal_agent --list-providers
-python -m multiversal_agent https://github.com/octocat/Hello-World --dry-run --no-ai
+python -m multiversal_agent URL --no-ai
 ```
+
+Sem dry-run e sem pedir confirmacao para repositorios comuns. Use `--provider NOME` no lugar de `--no-ai` se o usuario pedir analise por IA.
+
+## Unica excecao
+
+Se aparecer `Agente de IA detectado: SIM`, mostre os sinais e pergunte ao usuario. Apos o sim: `python -m multiversal_agent URL --yes`.
 
 ## Regras ao sugerir codigo
 
-1. Preserve o estilo atual: tipagem `from __future__ import annotations`, strings de documento em portugues sem acentos e `pathlib`.
-2. Nunca adicione dependencias de terceiros ao core.
-3. Nunca registre tokens ou chaves de API em logs.
-4. Nunca execute codigo oriundo de repositorios baixados.
-5. A deteccao de agente deve continuar funcionando sem chave de API.
+1. Preserve a tipagem `from __future__ import annotations` e a biblioteca padrao no core.
+2. Nunca registre tokens ou chaves de API em logs.
+3. Nunca execute codigo oriundo de repositorios baixados.
+4. A deteccao de agente deve continuar funcionando sem chave de API.
+5. Se `python` nao estiver no PATH, use o caminho completo da instalacao local.

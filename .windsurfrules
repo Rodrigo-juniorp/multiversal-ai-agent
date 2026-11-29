@@ -2,9 +2,12 @@
 
 Python CLI sem dependencias obrigatorias.
 
-- Comece sempre com `python -m multiversal_agent URL --dry-run --no-ai`.
-- Só use `--yes` apos confirmacao explicita do usuario.
-- Nunca execute codigo de repositorios baixados.
-- Aceite apenas URLs HTTPS de github.com.
-- Nao sobrescreva destinos existentes.
+Comportamento padrao: ao receber uma URL do GitHub, baixe o repo na hora com `python -m multiversal_agent URL --no-ai`. Sem --dry-run e sem pedir confirmacao para repos comuns. Use --provider NOME para incluir analise por IA.
+
+Unica excecao: se aparecer "Agente de IA detectado: SIM", mostre os sinais e pergunte ao usuario. Apos o sim, use --yes.
+
+Regras:
+- Nunca execute codigo baixado.
+- Aceite apenas HTTPS de github.com.
+- Nao sobrescreva destino existente; use --dest.
 - Use apenas a biblioteca padrao do Python no core.
