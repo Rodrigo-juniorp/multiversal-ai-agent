@@ -1,0 +1,10 @@
+# Multiversal AI Agent (Windsurf)
+
+Python CLI sem dependencias obrigatorias.
+
+- Comece sempre com `python -m multiversal_agent URL --dry-run --no-ai`.
+- Só use `--yes` apos confirmacao explicita do usuario.
+- Nunca execute codigo de repositorios baixados.
+- Aceite apenas URLs HTTPS de github.com.
+- Nao sobrescreva destinos existentes.
+- Use apenas a biblioteca padrao do Python no core.

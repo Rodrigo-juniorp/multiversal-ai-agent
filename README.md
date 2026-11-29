@@ -133,6 +133,21 @@ multiversal-ai-agent/
 └── README.md
 ```
 
+## Compatibilidade com outras IAs
+
+O **agente** e independente de assistente: ele funciona com Groq, Gemini, OpenAI, Anthropic e Ollama. Os arquivos de instrucoes abaixo fazem cada ferramenta de codigo entender o projeto automaticamente:
+
+| Ferramenta | Arquivo lido |
+| --- | --- |
+| Claude Code | `CLAUDE.md`, `.claude/agents/` |
+| Codex / agentes genericos | `AGENTS.md` |
+| Cursor | `.cursorrules`, `.cursor/rules/` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Gemini CLI | `GEMINI.md` |
+| Windsurf | `.windsurfrules` |
+
+O ZIP e o texto para colar no Claude estao na pasta pai deste projeto.
+
 ## Testes
 
 ```powershell

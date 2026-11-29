@@ -1,0 +1,13 @@
+# Multiversal AI Agent (Cursor)
+
+Python CLI sem dependencias obrigatorias. Use Python 3.10+ e Git.
+
+Sempre comece com: python -m multiversal_agent URL --dry-run --no-ai
+Só use --yes depois que o usuario confirmar o download.
+
+Regras:
+- Se "Agente de IA detectado: SIM", pare e pergunte ao usuario.
+- Nunca execute codigo baixado.
+- Aceite apenas URLs HTTPS de github.com.
+- Nunca sobrescreva diretorio de destino existente.
+- Nao adicione dependencias externas sem necessidade.
