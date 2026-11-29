@@ -1,0 +1,151 @@
+# Multiversal AI Agent
+
+Um agente de linha de comando que **baixa repositorios do GitHub**, mas primeiro **verifica se o repositorio ja contem um agente de IA**. Se contiver, ele te avisa, mostra as evidencias e pergunta o que fazer — nada e clonado sem sua decisao.
+
+O nome "multiversal" vem da camada opcional de IA: o mesmo relatorio pode ser interpretado por **Groq, Gemini, OpenAI, Anthropic ou Ollama** (modelo local). Sem chave de API, o detector heuristico continua funcionando normalmente.
+
+## O que ele faz
+
+1. Recebe uma ou mais URLs `https://github.com/usuario/repositorio`.
+2. Consulta a API do GitHub (metadados + arvore de arquivos).
+3. Pontua sinais de agente de IA:
+   - **Nome de arquivo:** `AGENTS.md`, `.cursorrules`, `CLAUDE.md`, `.github/copilot-instructions.md`, pastas `agents/`, `agent.py`, arquivos de frameworks etc.
+   - **Conteudo:** imports de `openai`, `anthropic`, `groq`, `google.generativeai`, construtores `Agent(...)`, `tool_calls`, `system_prompt`, `langgraph`, `crewai` etc.
+4. Se o score passa do limiar (6) — ou se a varredura ficou incompleta — ele **pede confirmacao**:
+   - `1` baixar agora
+   - `2` ver os sinais detectados
+   - `3` pular
+   - `4` cancelar tudo
+5. So então roda `git clone --depth 1` para `./clones/usuario__repositorio`.
+
+## Seguranca
+
+- Apenas URLs **HTTPS de github.com** sao aceitas (`ssh://`, `file://` e caminhos locais sao rejeitados).
+- O agente **nunca executa** codigo baixado, scripts de post-install ou hooks.
+- O token do GitHub (quando usado) fica so na API — **nunca** e embutido na URL de clone nem gravado no `.git/config`.
+- Diretorio de destino ja existente **nao e sobrescrito**.
+- Sem terminal interativo e sem `--yes`, um repo suspeito e pulado em vez de baixado.
+
+## Requisitos
+
+- Python 3.10 ou superior
+- Git instalado e no `PATH`
+- Conexao com a internet para consultar o GitHub
+
+**Nenhuma dependencia obrigatoria.** Tudo usa a biblioteca padrao do Python.
+
+## Instalacao local
+
+```powershell
+cd "C:\Users\rsant\OneDrive\Documentos\Projeto Padrão\multiversal-ai-agent"
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Para instalar como comando (opcional):
+
+```powershell
+python -m pip install -e .
+```
+
+## Uso
+
+```powershell
+# Analisar e, se nao houver agente, baixar direto
+python -m multiversal_agent https://github.com/psf/requests
+
+# Varios repositorios de uma vez, em outra pasta
+python -m multiversal_agent URL1 URL2 --dest .\downloads
+
+# Forcar um provedor de IA para explicar o relatorio
+python -m multiversal_agent URL --provider groq
+
+# Aceitar o download mesmo detectando agente (automacao)
+python -m multiversal_agent URL --yes
+
+# So analisar, sem clonar e sem perguntar
+python -m multiversal_agent URL --dry-run
+
+# Relatorio maquina-leitura (JSON, nunca clona)
+python -m multiversal_agent URL --json
+
+# Ver quais provedores estao configurados
+python -m multiversal_agent --list-providers
+```
+
+Depois de instalar com `pip install -e .`, tambem vale `multiversal-agent URL`.
+
+### Opcoes
+
+| Opcao | Efeito |
+| --- | --- |
+| `--dest PASTA` | Pasta base dos clones (padrao `./clones`) |
+| `--provider NOME` | `groq`, `gemini`, `openai`, `anthropic`, `ollama` |
+| `--no-ai` | Desliga a analise por IA; fica so a heuristica |
+| `--yes`, `-y` | Aceita baixar mesmo apos detectar agente |
+| `--dry-run` | Analisa, nao clona e nao pergunta |
+| `--json` | Imprime JSON e nao clona |
+| `--max-files N` | Limite de arquivos lidos (padrao 12) |
+| `--verbose`, `-v` | Detalhes extras |
+| `--list-providers` | Mostra status dos provedores |
+
+## Provedores de IA
+
+Crie um `.env` na raiz do projeto (ele e ignorado pelo git) ou exporte as variaveis:
+
+```dotenv
+GROQ_API_KEY=gsk_...
+GEMINI_API_KEY=...
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+OLLAMA_HOST=http://127.0.0.1:11434
+OLLAMA_MODEL=llama3.2
+GITHUB_TOKEN=ghp_...        # opcional: aumenta o limite da API e permite repos privados
+```
+
+Modelos podem ser trocados com `GROQ_MODEL`, `GEMINI_MODEL`, `OPENAI_MODEL` e `ANTHROPIC_MODEL`.
+
+| Provedor | Variavel | Padrao |
+| --- | --- | --- |
+| Groq | `GROQ_API_KEY` | `llama-3.1-8b-instant` |
+| Gemini | `GEMINI_API_KEY` ou `GOOGLE_API_KEY` | `gemini-2.5-flash` |
+| OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini` |
+| Anthropic | `ANTHROPIC_API_KEY` | `claude-3-5-haiku-latest` |
+| Ollama | nenhuma (servico local) | `llama3.2` |
+
+Sem `--provider`, o agente escolhe o primeiro disponivel nessa ordem: Groq, Gemini, OpenAI, Anthropic, Ollama. Falhas na chamada de IA **nao impedem** a deteccao local.
+
+## Estrutura
+
+```text
+multiversal-ai-agent/
+├── multiversal_agent/
+│   ├── __main__.py        # python -m multiversal_agent
+│   ├── cli.py             # menu, opcoes e fluxo de confirmacao
+│   ├── config.py          # .env e variaveis de ambiente
+│   ├── detector.py        # regras de deteccao e score
+│   ├── github_client.py   # API REST + git clone
+│   ├── analysis.py        # interpretacao opcional por IA
+│   └── providers/         # groq, gemini, openai, anthropic, ollama
+├── tests/                 # unittest (sem dependencias)
+├── COMO_PUBLICAR.md       # passos para subir ao GitHub
+├── pyproject.toml
+└── README.md
+```
+
+## Testes
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Limitacoes
+
+- A API do GitHub sem token permite 60 requisicoes/hora. Use `GITHUB_TOKEN` se for processar muitos repos.
+- Para **repositorios privados**, o `GITHUB_TOKEN` permite a deteccao via API; o `git clone` usara as credenciais ja salvas do Git (no Windows: `git config --global credential.helper manager`).
+- A arvore de repositorios muito grandes pode vir truncada; nesse caso o agente **sempre pede confirmacao**.
+- A deteccao e heuristico: pode dar falso positivo ou falso negativo. Ela serve como aviso, nao como antivirus.
+
+## Publicar no GitHub
+
+Veja [COMO_PUBLICAR.md](COMO_PUBLICAR.md).

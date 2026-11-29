@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiversal-ai-agent"
+version = "1.0.0"
+description = "Baixa repositorios do GitHub com aviso e confirmacao quando ha agente de IA"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Rodrigo Junior" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+multiversal-agent = "multiversal_agent.cli:main"
+
+[tool.setuptools]
+packages = ["multiversal_agent", "multiversal_agent.providers"]

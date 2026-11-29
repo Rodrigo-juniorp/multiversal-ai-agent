@@ -1,0 +1,4 @@
+# Nenhuma dependencia obrigatoria: o projeto usa apenas a biblioteca padrao
+# do Python 3.10+ e o Git instalado no sistema.
+#
+# Opcional (apenas para desenvolvimento): pip install -e ".[dev]"
