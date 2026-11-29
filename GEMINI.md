@@ -22,3 +22,20 @@ Se aparecer `Agente de IA detectado: SIM`, mostre os sinais e pergunte ao usuari
 2. Aceite apenas HTTPS de github.com.
 3. Nao sobrescreva destino existente; use --dest.
 4. Nao adicione dependencias externas ao core.
+
+## Fallback: baixar o ZIP automaticamente
+
+Se `git clone` falhar (rede, autenticacao ou firewall), **baixe o ZIP publico sozinho** — nao peca ao usuario para anexar nada:
+
+```powershell
+curl.exe -L --fail --silent --show-error -o multiversal-ai-agent.zip "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip"
+tar -xf multiversal-ai-agent.zip
+```
+
+Sem `curl`:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip" -OutFile "multiversal-ai-agent.zip"
+```
+
+Depois leia os arquivos extraidos. Nunca execute codigo oriundo do ZIP.

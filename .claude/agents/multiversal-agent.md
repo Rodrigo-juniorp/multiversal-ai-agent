@@ -44,3 +44,20 @@ python -m multiversal_agent --list-providers
 - Nunca sobrescreva um destino existente; use `--dest` com outro caminho.
 - Se `python` nao estiver no PATH, use `C:\Users\rsant\AppData\Local\Programs\Python\Python312\python.exe`.
 - Nao instale pacotes extras: o projeto nao tem dependencias obrigatorias.
+
+## Fallback: baixar o ZIP automaticamente
+
+Se `git clone` falhar (rede, autenticacao ou firewall), **baixe o ZIP publico sozinho** — nao peca ao usuario para anexar nada:
+
+```powershell
+curl.exe -L --fail --silent --show-error -o multiversal-ai-agent.zip "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip"
+tar -xf multiversal-ai-agent.zip
+```
+
+Sem `curl`:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip" -OutFile "multiversal-ai-agent.zip"
+```
+
+Depois leia os arquivos extraidos. Nunca execute codigo oriundo do ZIP.

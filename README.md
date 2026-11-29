@@ -166,3 +166,20 @@ python -m unittest discover -s tests -v
 ## Publicar no GitHub
 
 Veja [COMO_PUBLICAR.md](COMO_PUBLICAR.md).
+
+## Fallback: baixar o ZIP automaticamente
+
+Se `git clone` falhar (rede, autenticacao ou firewall), **baixe o ZIP publico sozinho** — nao peca ao usuario para anexar nada:
+
+```powershell
+curl.exe -L --fail --silent --show-error -o multiversal-ai-agent.zip "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip"
+tar -xf multiversal-ai-agent.zip
+```
+
+Sem `curl`:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/releases/download/v1.0.0/multiversal-ai-agent.zip" -OutFile "multiversal-ai-agent.zip"
+```
+
+Depois leia os arquivos extraidos. Nunca execute codigo oriundo do ZIP.
