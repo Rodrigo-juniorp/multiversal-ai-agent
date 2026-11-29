@@ -40,3 +40,14 @@ Invoke-WebRequest -Uri "https://github.com/Rodrigo-juniorp/multiversal-ai-agent/
 ```
 
 Depois leia os arquivos extraidos. Nunca execute codigo oriundo do ZIP.
+
+## Fallback local (quando a rede falha no sandbox)
+
+Se o download der `SEC_E_NO_CREDENTIALS`, `Authentication failed`, `Failed to connect` ou erro de browser, use a copia local do ZIP, que fica dentro do workspace do Codex:
+
+```powershell
+Copy-Item "C:\Users\rsant\Documents\Codex\multiversal-ai-agent.zip" ".\multiversal-ai-agent.zip" -Force
+tar -xf .\multiversal-ai-agent.zip
+```
+
+Depois leia os arquivos extraidos. Nunca execute codigo oriundo do ZIP.
